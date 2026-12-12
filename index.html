@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aufgaben</title>
+  <meta name="description" content="Eine kleine To-do-Liste, die ihre Einträge im Browser speichert.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Icon sprite: AI Canvas Line (aicanvas.me), free under the AI Canvas
+       Premium License — notice kept, see assets/icons/NOTICE.md. Inline so the
+       page stays a single request and the icons inherit currentColor. -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5L12 19"/><path d="M5 12L19 12"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M5 6L5 15C5 17.828 5 19.243 5.879 20.121C6.757 21 8.172 21 11 21L13 21C15.828 21 17.243 21 18.121 20.121C19 19.243 19 17.828 19 15L19 6"/>
+      <path d="M3 6L21 6"/>
+      <path d="M9 6C9 4.586 9 3.879 9.439 3.439C9.879 3 10.586 3 12 3C13.414 3 14.121 3 14.561 3.439C15 3.879 15 4.586 15 6"/>
+      <path d="M10 10L10 17"/><path d="M14 10L14 17"/>
+    </symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24">
+      <path d="M9 3L15 3C17.828 3 19.243 3 20.121 3.879C21 4.757 21 6.172 21 9C21 11.828 21 13.243 20.121 14.121C19.243 15 17.828 15 15 15L9 15C6.172 15 4.757 15 3.879 14.121C3 13.243 3 11.828 3 9C3 6.172 3 4.757 3.879 3.879C4.757 3 6.172 3 9 3Z"/>
+      <path d="M12 15L12 19"/><path d="M8 21L12 19L16 21"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M19 12L21 12"/><path d="M16.95 16.95L18.364 18.364"/>
+      <path d="M12 19L12 21"/><path d="M7.05 16.95L5.636 18.364"/>
+      <path d="M5 12L3 12"/><path d="M7.05 7.05L5.636 5.636"/>
+      <path d="M12 5L12 3"/><path d="M16.95 7.05L18.364 5.636"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M9.268 3.425A9 9 0 1 0 20.575 14.732A0.75 0.75 0 0 0 19.775 13.759A8.61 8.61 0 0 1 10.241 4.225A0.75 0.75 0 0 0 9.268 3.425Z"/>
+    </symbol>
+  </svg>
+  <header class="page-header">
+    <div class="page-header-top">
+      <h1 class="page-title">Aufgaben</h1>
+
+      <!-- Farbschema ohne JavaScript: der angekreuzte Radio-Input ist der
+           Zustand, styles.css liest ihn per :has(). Ohne JavaScript gibt es
+           keine Persistenz - nach dem Neuladen gilt wieder die Systemwahl. -->
+      <div class="theme-switch" role="group" aria-label="Farbschema">
+        <input type="radio" name="theme" id="theme-system" value="system" checked>
+        <label for="theme-system">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-monitor"/></svg>
+          <span class="visually-hidden">System</span>
+        </label>
+        <input type="radio" name="theme" id="theme-light" value="light">
+        <label for="theme-light">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+          <span class="visually-hidden">Hell</span>
+        </label>
+        <input type="radio" name="theme" id="theme-dark" value="dark">
+        <label for="theme-dark">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+          <span class="visually-hidden">Dunkel</span>
+        </label>
+      </div>
+    </div>
+    <p class="page-subtitle">Was heute ansteht &ndash; anlegen, abhaken, streichen.</p>
+  </header>
+
+  <main>
+    <section class="composer">
+      <label class="section-label" for="task-input">Neue Aufgabe</label>
+      <div class="composer-row">
+        <input
+          id="task-input"
+          class="composer-input"
+          type="text"
+          name="task"
+          placeholder="Zum Beispiel: Angebot an die Vetter GmbH nachfassen"
+          autocomplete="off"
+          aria-describedby="form-error">
+        <button class="btn btn-primary" type="button" data-action="add">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
+          Hinzufügen
+        </button>
+      </div>
+      <p class="form-error" id="form-error" role="alert"></p>
+    </section>
+
+    <section class="list-section" aria-labelledby="open-title">
+      <h2 class="section-label" id="open-title">
+        Offen
+        <span class="count" data-count="open">3</span>
+      </h2>
+
+      <!-- Statische Beispielinhalte. js/main.js rendert diese Liste aus dem Store. -->
+      <ul class="task-list" data-list="open">
+        <li class="task">
+          <p class="task-text">Angebot an die Vetter GmbH nachfassen</p>
+          <div class="task-actions">
+            <button class="btn btn-complete" type="button" data-action="toggle" aria-pressed="false">Erledigen</button>
+            <button class="btn btn-delete btn--icon" type="button" data-action="remove" aria-label="Löschen" title="Löschen">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>
+            </button>
+          </div>
+        </li>
+        <li class="task">
+          <p class="task-text">Wochenbericht bis Freitag an die Teamleitung senden</p>
+          <div class="task-actions">
+            <button class="btn btn-complete" type="button" data-action="toggle" aria-pressed="false">Erledigen</button>
+            <button class="btn btn-delete btn--icon" type="button" data-action="remove" aria-label="Löschen" title="Löschen">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>
+            </button>
+          </div>
+        </li>
+        <li class="task">
+          <p class="task-text">Rechnung 2026-118 prüfen und freigeben</p>
+          <div class="task-actions">
+            <button class="btn btn-complete" type="button" data-action="toggle" aria-pressed="false">Erledigen</button>
+            <button class="btn btn-delete btn--icon" type="button" data-action="remove" aria-label="Löschen" title="Löschen">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>
+            </button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="list-section" aria-labelledby="done-title">
+      <h2 class="section-label" id="done-title">
+        Erledigt
+        <span class="count" data-count="done">2</span>
+      </h2>
+
+      <ul class="task-list" data-list="done">
+        <li class="task task--done">
+          <p class="task-text">Termin mit Frau Weber bestätigen</p>
+          <div class="task-actions">
+            <button class="btn btn-complete" type="button" data-action="toggle" aria-pressed="true">Erledigen</button>
+            <button class="btn btn-delete btn--icon" type="button" data-action="remove" aria-label="Löschen" title="Löschen">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>
+            </button>
+          </div>
+        </li>
+        <li class="task task--done">
+          <p class="task-text">Zugangsdaten im Passwort-Manager ergänzt</p>
+          <div class="task-actions">
+            <button class="btn btn-complete" type="button" data-action="toggle" aria-pressed="true">Erledigen</button>
+            <button class="btn btn-delete btn--icon" type="button" data-action="remove" aria-label="Löschen" title="Löschen">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>
+            </button>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>Einträge bleiben in diesem Browser gespeichert. Kein Konto, kein Server.</p>
+  </footer>
+</body>
+</html>

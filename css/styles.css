@@ -1,0 +1,549 @@
+/* ==========================================================================
+   Aufgaben – Stylesheet
+   Palette: Sea Salt, Ocean Breeze, Fjord Blue, Night Sky, Tech Gold, Danger Red.
+   Contrast ratios below are measured against the surface each token sits on;
+   the comments say why a value exists, not what it does.
+   ========================================================================== */
+
+:root {
+  /* The six palette values, untouched. */
+  --salt: #F1E6DF;      /* Sea Salt */
+  --breeze: #8DB0D8;    /* Ocean Breeze */
+  --fjord: #1C589C;     /* Fjord Blue */
+  --night: #11253C;     /* Night Sky */
+  --gold: #DCB451;      /* Tech Gold */
+  --danger-red: #9C201C; /* Danger Red */
+
+  /* Light theme as a named set, so the switch below can select it. */
+  --light-bg: var(--salt);
+  --light-surface: #F7EFE9;
+  --light-text: var(--fjord);           /* 5.85:1 on Sea Salt */
+  --light-text-muted: #45658D;          /* 4.89:1 – still passes for body copy */
+  --light-text-faded: #5F7899;          /* done tasks: 3.70:1, deliberately below
+                                           AA — the strikethrough and the section
+                                           carry the state as well */
+  --light-accent: var(--gold);
+  --light-accent-ink: var(--night);     /* Night Sky on Tech Gold = 7.9:1 */
+  --light-accent-text: #7A5C12;         /* Tech Gold is only 1.6:1 on Sea Salt,
+                                           so gold text uses this darkened
+                                           sibling (5.09:1) */
+  --light-danger: var(--danger-red);    /* 6.49:1 on Sea Salt */
+  --light-hairline: #BCA99B;            /* decorative rules only, never a
+                                           boundary that carries meaning */
+  --light-ring: var(--fjord);           /* focus ring: 5.85:1 */
+  --light-wash: rgba(28, 88, 156, 0.06);
+
+  /* Dark theme as a named set. */
+  --dark-bg: var(--night);
+  --dark-surface: #17304F;
+  --dark-text: var(--breeze);           /* 6.90:1 on Night Sky */
+  --dark-text-muted: #7A97B8;           /* 5.13:1 */
+  --dark-text-faded: #6A86A5;           /* done tasks: 4.11:1 */
+  --dark-accent: var(--gold);
+  --dark-accent-ink: var(--night);
+  --dark-accent-text: var(--gold);      /* 7.9:1, no darkening needed */
+  --dark-danger: #E5857C;               /* Danger Red is 1.95:1 on Night Sky,
+                                           so this lighter sibling (5.89:1) */
+  --dark-hairline: #33557C;
+  --dark-ring: var(--gold);
+  --dark-wash: rgba(141, 176, 216, 0.08);
+
+  --measure: 46rem;
+  --step: 0.25rem;
+  --radius: 2px;
+
+  color-scheme: light dark;
+}
+
+/* Mapping: light is the base, everything below overrides it. */
+:root {
+  --bg: var(--light-bg);
+  --surface: var(--light-surface);
+  --text: var(--light-text);
+  --text-muted: var(--light-text-muted);
+  --text-faded: var(--light-text-faded);
+  --accent: var(--light-accent);
+  --accent-ink: var(--light-accent-ink);
+  --accent-text: var(--light-accent-text);
+  --danger: var(--light-danger);
+  --hairline: var(--light-hairline);
+  --ring: var(--light-ring);
+  --hover-wash: var(--light-wash);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--dark-bg);
+    --surface: var(--dark-surface);
+    --text: var(--dark-text);
+    --text-muted: var(--dark-text-muted);
+    --text-faded: var(--dark-text-faded);
+    --accent: var(--dark-accent);
+    --accent-ink: var(--dark-accent-ink);
+    --accent-text: var(--dark-accent-text);
+    --danger: var(--dark-danger);
+    --hairline: var(--dark-hairline);
+    --ring: var(--dark-ring);
+    --hover-wash: var(--dark-wash);
+  }
+}
+
+/* Explicit choice. The radio ids carry an id in :has(), so these blocks win
+   over the media query without !important — which is what lets "Hell"
+   override a dark system preference. [data-theme] stays in place for the
+   JS version of the switch. */
+:root:has(#theme-dark:checked),
+:root[data-theme="dark"] {
+  --bg: var(--dark-bg);
+  --surface: var(--dark-surface);
+  --text: var(--dark-text);
+  --text-muted: var(--dark-text-muted);
+  --text-faded: var(--dark-text-faded);
+  --accent: var(--dark-accent);
+  --accent-ink: var(--dark-accent-ink);
+  --accent-text: var(--dark-accent-text);
+  --danger: var(--dark-danger);
+  --hairline: var(--dark-hairline);
+  --ring: var(--dark-ring);
+  --hover-wash: var(--dark-wash);
+}
+
+:root:has(#theme-light:checked),
+:root[data-theme="light"] {
+  --bg: var(--light-bg);
+  --surface: var(--light-surface);
+  --text: var(--light-text);
+  --text-muted: var(--light-text-muted);
+  --text-faded: var(--light-text-faded);
+  --accent: var(--light-accent);
+  --accent-ink: var(--light-accent-ink);
+  --accent-text: var(--light-accent-text);
+  --danger: var(--light-danger);
+  --hairline: var(--light-hairline);
+  --ring: var(--light-ring);
+  --hover-wash: var(--light-wash);
+}
+
+/* --- Base ---------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: calc(var(--step) * 8) calc(var(--step) * 3) calc(var(--step) * 12);
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* One gold rule across the top of the page: the only full-bleed element. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--accent);
+  z-index: 1;
+}
+
+body > * {
+  width: min(100%, var(--measure));
+  margin-inline: auto;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Text for assistive tech only: still in the accessibility tree, gone from
+   the page. Used where a control is icon-only on purpose. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Icons ---------------------------------------------------------------
+   Sprite definitions live inline in index.html; the geometry (1.515 stroke,
+   round caps) comes from the AI Canvas Line set, so the attribute is repeated
+   here rather than per <use>. */
+
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  flex: 0 0 auto;
+  width: 1.05em;
+  height: 1.05em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.515;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--sm {
+  width: 13px;
+  height: 13px;
+}
+
+/* Icon-only control: square-ish, same hit area as a labelled button. */
+.btn--icon {
+  padding-inline: calc(var(--step) * 3);
+}
+
+.btn--icon .icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+/* --- Header -------------------------------------------------------------- */
+
+.page-header {
+  margin-bottom: calc(var(--step) * 10);
+}
+
+.page-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--step) * 3) calc(var(--step) * 6);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+/* Radio-driven theme switch. No JS: the checked input is the state, and the
+   token blocks at the top of this file read it through :has(). */
+.theme-switch {
+  display: grid;
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.theme-switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.theme-switch label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.25rem;
+  padding: calc(var(--step) * 1.75) calc(var(--step) * 3);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.theme-switch label:not(:last-of-type) {
+  border-inline-end: 1px solid var(--hairline);
+}
+
+.theme-switch label:hover {
+  background: var(--hover-wash);
+  color: var(--text);
+}
+
+.theme-switch input:checked + label {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 650;
+}
+
+.theme-switch input:focus-visible + label {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+/* Fingers need a 44px target; a mouse doesn't. */
+@media (pointer: coarse) {
+  .theme-switch label {
+    padding-block: calc(var(--step) * 3);
+    min-width: 2.75rem;
+  }
+
+  .btn--icon,
+  .task-actions .btn--icon {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(2rem, 1.5rem + 3vw, 2.75rem);
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.page-subtitle {
+  margin-top: calc(var(--step) * 2);
+  max-width: 34ch;
+  color: var(--text-muted);
+}
+
+/* --- Composer ------------------------------------------------------------ */
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--step) * 3);
+  margin: 0 0 calc(var(--step) * 3);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* The rule fills the leftover width, so headings read as dividers. */
+.section-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
+}
+
+.composer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--step) * 2);
+}
+
+.composer-input {
+  flex: 1 1 18rem;
+  min-width: 0;
+  min-height: 3rem;
+  padding: calc(var(--step) * 3) calc(var(--step) * 3.5);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.composer-input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.composer-input:hover {
+  border-color: var(--text-muted);
+}
+
+.composer-input:focus-visible {
+  border-color: var(--ring);
+}
+
+.form-error {
+  margin-top: calc(var(--step) * 2);
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.form-error:empty {
+  display: none;
+}
+
+/* --- Buttons ------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: calc(var(--step) * 2) calc(var(--step) * 4);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.btn:hover {
+  background: var(--hover-wash);
+  border-color: var(--text-muted);
+}
+
+.btn-primary {
+  flex: 1 1 10rem;   /* stretches to the full row once the input wraps below it */
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 620;
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent-ink);
+}
+
+/* The open task's "Erledigen" is the primary next action, so it carries the
+   accent; once pressed there is nothing left to do, so it goes quiet. */
+.btn-complete {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.btn-complete:hover {
+  border-color: var(--accent);
+}
+
+.btn-complete[aria-pressed="true"] {
+  border-color: var(--hairline);
+  color: var(--text-muted);
+}
+
+.btn-delete {
+  color: var(--danger);
+  border-color: var(--hairline);
+}
+
+.btn-delete:hover {
+  border-color: var(--danger);
+  background: transparent;
+}
+
+/* --- Task lists ---------------------------------------------------------- */
+
+/* Every list section is spaced from whatever precedes it — the composer
+   included, not just the sibling above. */
+.list-section {
+  margin-top: calc(var(--step) * 10);
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.task-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+  counter-reset: task;
+}
+
+.task {
+  counter-increment: task;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  grid-template-areas:
+    "number text"
+    ".      actions";
+  align-items: start;
+  row-gap: calc(var(--step) * 2);
+  padding: calc(var(--step) * 3.5) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.task::before {
+  content: counter(task, decimal-leading-zero);
+  grid-area: number;
+  padding-top: 0.1em;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.task-text {
+  grid-area: text;
+  overflow-wrap: anywhere;
+}
+
+.task-actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--step) * 2);
+}
+
+.task-actions .btn {
+  min-height: 2.25rem;
+  padding: calc(var(--step) * 1.5) calc(var(--step) * 3);
+  font-size: 0.8125rem;
+}
+
+.task--done .task-text {
+  color: var(--text-faded);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+/* --- Footer -------------------------------------------------------------- */
+
+.page-footer {
+  margin-top: calc(var(--step) * 14);
+  padding-top: calc(var(--step) * 4);
+  border-top: 1px solid var(--hairline);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+/* --- Wider screens ------------------------------------------------------- */
+
+@media (min-width: 34rem) {
+  .task {
+    grid-template-columns: 2rem 1fr auto;
+    grid-template-areas: "number text actions";
+    align-items: center;
+    column-gap: calc(var(--step) * 3);
+  }
+
+  .task-actions {
+    justify-content: flex-end;
+  }
+
+  /* Side by side with the input there is no row to fill, so the button stops
+     stretching and hugs its label. */
+  .btn-primary {
+    flex: 0 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}

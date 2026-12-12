@@ -57,8 +57,9 @@ explicitly requested; it conflicts with sort ordering.
 - The persisted shape in `localStorage` is a contract with browsers that already hold old data:
   any change to it needs a read-time migration or a version check, never a silent reset.
 - "Done" includes the keyboard and screen-reader path: every control reachable by Tab, visible
-  focus state, errors announced via an `aria-live` region, buttons with real text rather than
-  icon-only glyphs.
+  focus state, errors announced via an `aria-live` region. A control that is icon-only needs a real
+  accessible name (`aria-label`, or `.visually-hidden` text inside its label); visible text is
+  preferred wherever there is room.
 - UI strings are German (the audience is a German employer); code, comments, commits and docs are
   English.
 - Comment the why, not the what. No comment that restates the line beneath it.
