@@ -75,6 +75,7 @@
           name="task"
           placeholder="Zum Beispiel: Angebot an die Vetter GmbH nachfassen"
           autocomplete="off"
+          maxlength="200"
           aria-describedby="form-error">
         <button class="btn btn-primary" type="button" data-action="add">
           <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>
@@ -87,72 +88,26 @@
     <section class="list-section" aria-labelledby="open-title">
       <h2 class="section-label" id="open-title">
         Offen
-        <span class="count" data-count="open">3</span>
+        <span class="count" data-count="open">0</span>
       </h2>
 
-      <!-- Statische Beispielinhalte. js/main.js rendert diese Liste aus dem Store. -->
-      <ul class="task-list" data-list="open">
-        <li class="task">
-          <p class="task-text">Angebot an die Vetter GmbH nachfassen</p>
-          <div class="task-actions">
-            <button class="btn btn-complete" type="button" data-action="toggle" aria-pressed="false">Erledigen</button>
-            <button class="btn btn-delete btn--icon" type="button" data-action="remove" aria-label="Löschen" title="Löschen">
-              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>
-            </button>
-          </div>
-        </li>
-        <li class="task">
-          <p class="task-text">Wochenbericht bis Freitag an die Teamleitung senden</p>
-          <div class="task-actions">
-            <button class="btn btn-complete" type="button" data-action="toggle" aria-pressed="false">Erledigen</button>
-            <button class="btn btn-delete btn--icon" type="button" data-action="remove" aria-label="Löschen" title="Löschen">
-              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>
-            </button>
-          </div>
-        </li>
-        <li class="task">
-          <p class="task-text">Rechnung 2026-118 prüfen und freigeben</p>
-          <div class="task-actions">
-            <button class="btn btn-complete" type="button" data-action="toggle" aria-pressed="false">Erledigen</button>
-            <button class="btn btn-delete btn--icon" type="button" data-action="remove" aria-label="Löschen" title="Löschen">
-              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>
-            </button>
-          </div>
-        </li>
-      </ul>
+      <ul class="task-list" data-list="open"></ul>
     </section>
 
     <section class="list-section" aria-labelledby="done-title">
       <h2 class="section-label" id="done-title">
         Erledigt
-        <span class="count" data-count="done">2</span>
+        <span class="count" data-count="done">0</span>
       </h2>
 
-      <ul class="task-list" data-list="done">
-        <li class="task task--done">
-          <p class="task-text">Termin mit Frau Weber bestätigen</p>
-          <div class="task-actions">
-            <button class="btn btn-complete" type="button" data-action="toggle" aria-pressed="true">Erledigen</button>
-            <button class="btn btn-delete btn--icon" type="button" data-action="remove" aria-label="Löschen" title="Löschen">
-              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>
-            </button>
-          </div>
-        </li>
-        <li class="task task--done">
-          <p class="task-text">Zugangsdaten im Passwort-Manager ergänzt</p>
-          <div class="task-actions">
-            <button class="btn btn-complete" type="button" data-action="toggle" aria-pressed="true">Erledigen</button>
-            <button class="btn btn-delete btn--icon" type="button" data-action="remove" aria-label="Löschen" title="Löschen">
-              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>
-            </button>
-          </div>
-        </li>
-      </ul>
+      <ul class="task-list" data-list="done"></ul>
     </section>
   </main>
 
   <footer class="page-footer">
     <p>Einträge bleiben in diesem Browser gespeichert. Kein Konto, kein Server.</p>
   </footer>
+
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,10 @@
+{
+  "name": "firefleeb-006-todo-liste",
+  "version": "1.0.0",
+  "private": true,
+  "description": "To-do-Liste als Single-Page-App, Testaufgabe 006 für FireFleeb",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

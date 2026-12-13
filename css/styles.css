@@ -511,6 +511,14 @@ p {
   text-decoration-thickness: 1.5px;
 }
 
+/* Empty state. Outside .task on purpose: no counter, no action buttons. */
+.list-empty {
+  padding: calc(var(--step) * 3.5) 0;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
 /* --- Footer -------------------------------------------------------------- */
 
 .page-footer {

@@ -62,4 +62,7 @@ explicitly requested; it conflicts with sort ordering.
   preferred wherever there is room.
 - UI strings are German (the audience is a German employer); code, comments, commits and docs are
   English.
+- The 200-character cap exists twice on purpose: `maxlength` on the input stops typing at the
+  limit, the store check still rejects anything that bypasses the field (paste scripts, tests,
+  console). Keep both; neither is redundant.
 - Comment the why, not the what. No comment that restates the line beneath it.
