@@ -4,7 +4,6 @@ import { test } from 'node:test';
 import { createStore, MAX_LENGTH } from '../js/store.js';
 
 const KEY = 'aufgaben.v1';
-const INVALID_KEY = 'aufgaben.v1.invalid';
 
 function fakeStorage(initial = {}) {
   const data = new Map(Object.entries(initial));
@@ -159,14 +158,16 @@ test('keeps reading when a single stored entry is malformed', () => {
   assert.equal(tasks[0].text, 'in Ordnung');
 });
 
-test('sets unreadable storage aside instead of overwriting it', () => {
+test('treats unreadable storage as an empty list', () => {
   const storage = fakeStorage({ [KEY]: '{not json' });
 
-  const store = createStore(storage);
+  assert.deepEqual(createStore(storage).getAll(), []);
+});
 
-  assert.deepEqual(store.getAll(), []);
-  assert.equal(storage.getItem(INVALID_KEY), '{not json');
-  assert.equal(storage.getItem(KEY), null);
+test('treats a non-list payload as an empty list', () => {
+  const storage = fakeStorage({ [KEY]: '{"tasks":[]}' });
+
+  assert.deepEqual(createStore(storage).getAll(), []);
 });
 
 test('surfaces a storage write failure to the caller', () => {

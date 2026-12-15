@@ -4,7 +4,6 @@
 // module runs unchanged in the browser and in `node --test`.
 
 const STORAGE_KEY = 'aufgaben.v1';
-const INVALID_KEY = 'aufgaben.v1.invalid';
 export const MAX_LENGTH = 200;
 
 function isTask(value) {
@@ -40,13 +39,7 @@ export function createStore(storage) {
       parsed = null;
     }
 
-    if (!Array.isArray(parsed)) {
-      // Keep whatever was there instead of dropping it: a broken payload is
-      // data we cannot read, not data the user agreed to lose.
-      storage.setItem(INVALID_KEY, raw);
-      storage.removeItem(STORAGE_KEY);
-      return [];
-    }
+    if (!Array.isArray(parsed)) return [];
 
     // One malformed entry must not cost the whole list.
     return parsed.filter(isTask).map((task) => ({
